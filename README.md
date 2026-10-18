@@ -8,3 +8,12 @@ Your restart will put you back in exactly the same state you were in, including:
 - Ring/Shrine state (e.g. Ring of War or Shrine of Space)
 - Randomness (enemy movements, enemy spawns, item spawns, transmute effects)
 - Trapdoor behavior (crates dropped will be remembered, ambushes can be replayed)
+
+Some random elements are not consistent per-seed, and thus not will not be consistent in this mod:
+- Shriner dragon positioning
+- Dead ringer teleports
+
+To be confirmed:
+- Enemy teleports when they step on a teleport trap
+- Coral Riff instrument order
+- Metrognome teleports

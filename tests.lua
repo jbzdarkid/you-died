@@ -83,7 +83,6 @@ function assertEnemies(filter, enemies)
   return false
 end
 
-
 function assertEqual(actual, expected)
   if actual == expected then
     return true
@@ -104,14 +103,66 @@ function spawnItemAt(x, y, item)
   return true
 end
 
--- DR teleports? uhhhh
--- anything else boss related?
-  -- boss chests
-  -- boss openings
+function jumpToLevel(levelNo)
+  GameSession.goToLevel(levelNo)
+  return true
+end
 
-local testSpeedMult = 10
+-- Dorian death in ND? Sigh.
+-- TODO: ND death seems to have a dark screen of some kind...
+-- TODO: Telemonkey
+
+local testSpeedMult = 4
 
 local tests = {{
+  name = "NecrodancerTeleport",
+  seed = 0,
+  steps = {
+    function() return jumpToLevel(21) end,
+    ".",
+    function() return spawnItemAt(0, -1, "HeadBlastHelm") end,
+    "UUUUUGRRUU", -- Enter boss
+    function() return assertWorldItemAt(3, 0, "WeaponFlail") end,
+
+    "RRUUUUUQQUQULQ", -- Destroy stage
+    function() return assertWorldItemAt(0, 7, "NecrodancerPhase2") end,
+    "RUDDL.......", -- Die to Ogre
+
+    function() return spawnItemAt(0, -1, "HeadBlastHelm") end,
+    "UUUUUGRRUU", -- Enter boss
+    function() return assertWorldItemAt(3, 0, "WeaponFlail") end,
+
+    "RRUUUUUQQUQULQ", -- Destroy stage
+
+    function() return assertWorldItemAt(0, 7, "NecrodancerPhase2") end,
+  },
+}, {
+  name = "DeadRinger",
+  seed = 4,
+  steps = {
+    function() return jumpToLevel(20) end,
+    ".UUUUUUU", -- Start fight
+    function() return assertWorldItemAt(2, -6, "DeadRinger") end,
+
+    "LUUULLD", -- Ring first bell
+    "UUULUURRD", -- Kill wizard, ring second bell
+    "RRUURURU", -- Bait DR into bell
+    "RUUUULLU", -- Open purple
+    function() return assertWorldItemAt(0, -1, "SpellFireball") end,
+
+    "UWWWWWWW.", -- Die to blood magic
+    
+    function() return assertEqual(CurrentLevel.getNumber(), 20) end,
+    ".UUUUUUU", -- Start fight
+    function() return assertWorldItemAt(2, -6, "DeadRinger") end,
+
+    "LUUULLD", -- Ring first bell
+    "UUULUURRD", -- Kill wizard, ring second bell
+    "RRUURURU", -- Bait DR into bell
+    "RUUUULLU", -- Open purple
+    function() return assertWorldItemAt(0, -1, "SpellFireball") end,
+  },
+}, {
   name = "Crossbow",
   seed = 1484350008,
   steps = {

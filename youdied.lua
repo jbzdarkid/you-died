@@ -137,7 +137,7 @@ Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="he
   youDied = true
 end)
 
-Event.levelComplete.add("replayLevel", {order="nextLevel", sequence=-1}, function(evt)
+Event.levelComplete.add("replayLevel", {order="cutscene", sequence=-1}, function(evt)
   if youDied and savedState ~= nil then
     print("Prevented level transition because you died")
     evt.targetLevel = savedState.targetLevel
