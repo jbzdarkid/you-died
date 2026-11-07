@@ -108,9 +108,14 @@ function jumpToLevel(levelNo)
   return true
 end
 
--- Dorian death in ND? Sigh.
--- TODO: ND death seems to have a dark screen of some kind...
--- TODO: Telemonkey
+-- Actually broken (needs test + fix)
+  -- Dorian death in ND fight
+  -- Infinite backpack
+-- Needs testing (might be ok)
+  -- Telemonkey
+  -- Shrine of pace / Shrine of risk
+  -- Blast helm -> I think I fixed this?
+  -- Boots of leaping / boots of levetation
 
 local testSpeedMult = 4
 

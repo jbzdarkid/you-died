@@ -16,23 +16,22 @@ local ObjectEvents = require "necro.game.object.ObjectEvents"
 local Player = require "necro.game.character.Player"
 local RunState = require "necro.game.system.RunState"
 local ShrineGeneration = require "necro.game.level.ShrineGeneration"
+local Snapshot = require "necro.game.system.Snapshot"
 local TextPool = require "necro.config.i18n.TextPool"
 local Utilities = require "system.utils.Utilities"
 
--- Docs are available via https://vortexbuffer.com/synchrony/docs/search/search_index.json
+-- Features:
+  -- Pause menu entry to retry level (in case you can't die?)
+  -- Some way to resume not from start of level (e.g. 10 moves ago?)
+  -- Some way to resume from an earlier level?
 
 
--- TODO: Some better ideas about what lives where.
--- TODO: Pause menu entry to retry level (in case you can't die?)
-
-local youDied = false -- Tracks if we need to reapply the saved level on restart.
-local deathCount = 0
+youDied = Snapshot.runVariable(false) -- Tracks if we need to reapply the saved level on restart.
+deathCount = Snapshot.runVariable(0)
 
 local savedState = nil
 Event.gameStateReset.add("clearCheckpoint", {order="random"}, function()
   -- Clear state when we start a new run or go to the lobby.
-  youDied = false
-  deathCount = 0
   savedState = nil
 end)
 
@@ -67,7 +66,7 @@ Event.menu.add("addDeathCount", {key="runSummary", sequence=1}, function(evt)
   end
 end)
 
-Event.gameStateLevel.add("postLevelLoad", {order="levelLoadingDone", sequence=-1}, function(evt)
+Event.gameStateLevel.add("postLevelLoad", {order="snapshots", sequence=-1}, function(evt)
   if youDied then
     print("Applying saved entity RNG values on restart")
     for entity in Entities.entitiesWithComponents({"random"}) do
@@ -109,6 +108,10 @@ Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="he
   -- Stop the player from dying, and instead drop them down a trapdoor so we can restart the level.
   evt.suppressed = true
   evt.damage = 0
+
+  if youDied then
+    return -- Once we cancel the damage it's possible for a second source of damage to kill us *again*
+  end
   
   if #savedState.ambushers > 0 then
     -- When you drop down a trapdoor, the game determines if it should spawn an ambush based on the live minibosses.
