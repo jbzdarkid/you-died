@@ -51,6 +51,10 @@ Event.getIntroText.add("replaceCustomModeIntro", {order="modsEnabled", sequence=
     evt.text = "You died!\nDeath count: " .. tostring(deathCount)
   elseif evt.text == TextPool.get("gameMode.allZones.intro.modded") then
     evt.text = TextPool.get("gameMode.allZones.intro")
+    -- TESTING HACKS
+    -- Inventory.grant("MiscMap", Player.getPlayerEntity(1))
+    -- Inventory.grant("HeadMonocle", Player.getPlayerEntity(1))
+    -- Inventory.grant("TorchForesight", Player.getPlayerEntity(1))
   end
 end)
 
@@ -104,7 +108,7 @@ Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="he
     return
   end
 
-  print("Player was killed by " .. evt.attacker.name)
+  print("Player was killed by " .. (evt.attacker.name or evt.killerName))
   -- Stop the player from dying, and instead drop them down a trapdoor so we can restart the level.
   evt.suppressed = true
   evt.damage = 0
@@ -208,7 +212,10 @@ function saveState()
     end
 
     if item.itemHolster ~= nil then -- Checks both 'is Holster' and 'item is holstered'
-      state.holsteredItem = Entities.getEntityByID(item.itemHolster.content).name
+      local holsteredItem = Entities.getEntityByID(item.itemHolster.content)
+      if holsteredItem then
+        state.holsteredItem = holsteredItem.name
+      end
     end
 
     table.insert(state.items, itemData)

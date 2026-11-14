@@ -108,14 +108,25 @@ function jumpToLevel(levelNo)
   return true
 end
 
--- Actually broken (needs test + fix)
+-- Conjure shop *or* risk shrine, both give infinite backpack... but seems to be working to me.
+  -- 1556268121 has a risk shrine and a bunch of food.
+  -- Shrine of risk (!) -> if you tap it and then die, it still triggers the risk on respawn ... fold into previous?
+-- Floaties
+  -- 525429861 (floor 1 into trapdoor)
+  -- 1910340514 (ditto)
+-- Leaping
+  -- 1684131372 (but didn't have an easy way to get to floor 3?)
+  -- 1765388717 (floor 2 locked shop with a reasonable floor 3 trapdoor)
+  -- 328144401 (inside a crate in zone 1?!)
+-- Blast helm
+  -- 1306782817 (floor 1 shop near the exit)
+-- Enemy trap into telemonkey (I did get one to spawn in zone 1.)
+  -- 545148064 (trap room east) -> spawns on dice = 3
+
+-- 1491127113 (legit urn with a trapdoor)
+
+-- Needs testing still
   -- Dorian death in ND fight
-  -- Infinite backpack
--- Needs testing (might be ok)
-  -- Telemonkey
-  -- Shrine of pace / Shrine of risk
-  -- Blast helm -> I think I fixed this?
-  -- Boots of leaping / boots of levetation
 
 local testSpeedMult = 4
 
