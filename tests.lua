@@ -108,9 +108,6 @@ function jumpToLevel(levelNo)
   return true
 end
 
--- Conjure shop *or* risk shrine, both give infinite backpack... but seems to be working to me.
-  -- 1556268121 has a risk shrine and a bunch of food.
-  -- Shrine of risk (!) -> if you tap it and then die, it still triggers the risk on respawn ... fold into previous?
 -- Floaties
   -- 525429861 (floor 1 into trapdoor)
   -- 1910340514 (ditto)
@@ -126,31 +123,28 @@ end
 -- 1491127113 (legit urn with a trapdoor)
 
 -- Needs testing still
-  -- Dorian death in ND fight
+  -- Low% death
+  -- Mary's lamb dying
 
-local testSpeedMult = 4
+local testSpeedMult = 6
 
 local tests = {{
-  name = "NecrodancerTeleport",
+  name = "Floaties",
+  seed = 328144401,
+  steps = {
+  
+  },
+}, {
+  name = "NecrodancerDeath",
   seed = 0,
   steps = {
     function() return jumpToLevel(21) end,
-    ".",
-    function() return spawnItemAt(0, -1, "HeadBlastHelm") end,
-    "UUUUUGRRUU", -- Enter boss
+    ".UUUUUGRRUU", -- Enter boss
     function() return assertWorldItemAt(3, 0, "WeaponFlail") end,
+    "UUUUUQLL.", -- Blow up the stage a bit
+    "UU...............", -- Kill Dorian via mummies
 
-    "RRUUUUUQQUQULQ", -- Destroy stage
-    function() return assertWorldItemAt(0, 7, "NecrodancerPhase2") end,
-    "RUDDL.......", -- Die to Ogre
-
-    function() return spawnItemAt(0, -1, "HeadBlastHelm") end,
-    "UUUUUGRRUU", -- Enter boss
-    function() return assertWorldItemAt(3, 0, "WeaponFlail") end,
-
-    "RRUUUUUQQUQULQ", -- Destroy stage
-
-    function() return assertWorldItemAt(0, 7, "NecrodancerPhase2") end,
+    function() return assertEqual(CurrentLevel.getNumber(), 21) end,
   },
 }, {
   name = "DeadRinger",
@@ -258,6 +252,42 @@ local tests = {{
     function() return assertInventoryItem("FoodCookies") end,
     function() return assertInventoryItem("FamiliarShopkeeper") end,
   },
+}, {
+  name = "InfiniteBackpack",
+  seed = 1556268121,
+  steps = {
+    "LLDDDLL", -- Enter shriner
+    function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
+    function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
+    
+    function() return giveMoney(50) end,
+    "LUULDRR",
+    function() return assertInventoryItem("BagHolding") end,
+    "DDDDRRRRRRRRRRR", -- Grab Cheese
+    function() return assertInventoryItem("Food2") end,
+
+    "LLLLLLLLLLLUU", -- Enter northwest room
+    "ULLRLLQ..ZU", -- Eat one cookie and grab drumstick
+    function() return assertInventoryItem("Food3") end,
+    
+    "DDRRRRDRRDDLD", -- Enter exit room
+    "DDDDDDDLLLD", -- Kill bat, take stairs
+
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertInventoryItem("Food1") end,
+    function() return assertInventoryItem("Food2") end,
+    function() return assertInventoryItem("Food3") end,
+    function() return assertInventoryItem("FoodCookies") end,
+    
+    "AQAQ.....", -- Eat some food, die to bombs
+    
+    -- Confirm same inventory on respawn
+    function() return assertInventoryItem("Food1") end,
+    function() return assertInventoryItem("Food2") end,
+    function() return assertInventoryItem("Food3") end,
+    function() return assertInventoryItem("FoodCookies") end,
+  }
 }, {
   name = "Holster",
   seed = 739961933,
@@ -619,6 +649,20 @@ local tests = {{
     function() return assertWorldItemAt( 2,  2, "Ghost") end,
     function() return assertWorldItemAt(-2,  2, "Minotaur2") end,
   },
+},{
+  name = "ShrineOfRisk",
+  seed = 1556268121,
+  steps = {
+    "LLDDDLL", -- Enter shriner
+    function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
+    function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
+    
+    "LLUUUURQDRLD", -- Blow up shriner, tap shrine of risk
+    "R..........", -- Die to dragons
+    "D", -- Take first beat on "new level", should not cost health
+    function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 6) end,
+  }
 },{
   name = "TransmuteShop",
   seed = 1658736754,

@@ -104,7 +104,13 @@ Event.gameStateLevel.add("postLevelLoad", {order="snapshots", sequence=-1}, func
 end)
 
 Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="health"}, function(evt)
-  if evt.survived or evt.victim ~= Player.getPlayerEntity(1) then
+  local player = Player.getPlayerEntity(1)
+  if evt.survived then
+    return
+  end
+
+  local isDad = evt.victim.dad and Player.getPlayerEntity(evt.victim.dad.playerID) == player
+  if evt.victim ~= player and not isDad then
     return
   end
 
@@ -126,9 +132,9 @@ Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="he
     for i, name in ipairs(savedState.ambushers) do
       Object.spawn(name, -100, -100, {ambusher = {pending = true}})
     end
-    Descent.perform(evt.victim, Descent.Type.TRAPDOOR)
+    Descent.perform(player, Descent.Type.TRAPDOOR)
   else
-    Descent.perform(evt.victim, Descent.Type.STAIRS)
+    Descent.perform(player, Descent.Type.STAIRS)
   end
 
   -- TODO: A menu? So we can choose... something else?
@@ -227,10 +233,15 @@ function saveState()
 
   state.bloodKillCount = player.regenerationKillCounter.killCount
 
+  state.riskActive = player.riskDamage.active
+
   state.gold = Currency.get(player, Currency.Type.GOLD)
 
   state.grooveChain = Utilities.deepCopy(player.grooveChain)
-  
+
+  -- One-time item pickups (blast helm)
+  state.bonusItemsReceived = Utilities.deepCopy(player.bonusItemReceiver.received)
+
   -- Per-run globals (e.g. "have you killed freddy")
   state.runState = Utilities.deepCopy(RunState.getState())
 
@@ -276,11 +287,15 @@ function loadState()
   
   player.regenerationKillCounter.killCount = savedState.bloodKillCount
 
+  player.riskDamage.active = savedState.riskActive
+
   Currency.set(player, Currency.Type.GOLD, savedState.gold)
 
   player.grooveChain.killCount = savedState.grooveChain.killCount
   player.grooveChain.multiplier = savedState.grooveChain.multiplier
   GrooveChain.update(player)
+
+  player.bonusItemReceiver.received = Utilities.deepCopy(savedState.bonusItemsReceived)
 
   -- getSeenCounts returns a reference we can modify
   local mutableCounts = ItemGeneration.getSeenCounts()

@@ -9,9 +9,10 @@ Your restart will put you back in exactly the same state you were in, including:
 - Randomness (enemy movements, enemy spawns, item spawns, transmute effects)
 - Trapdoor behavior (crates dropped will be remembered, ambushes can be replayed)
 
-Some random elements are not consistent per-seed, and thus not will not be consistent in this mod:
+Some of the randomness in the game is based on the global RNG (instead of per-entity RNG). It is not consistent between attempts on the same seed, and thus not will not be consistent in this mod:
 - Shriner dragon positioning
 - Dead ringer teleports
+- Necrodancer teleports
 
 To be confirmed:
 - Enemy teleports when they step on a teleport trap
