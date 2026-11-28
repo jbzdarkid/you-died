@@ -181,8 +181,11 @@ Event.levelComplete.add("replayLevel", {order="cutscene", sequence=-1}, function
       if item.ammo ~= nil then
         granted.weaponReloadable.ammo = item.ammo
       end
+      if item.active ~= nil then
+        granted.itemToggleable.active = item.active
+      end
 
-      if item.name == "Holster" and savedState.holsteredItem ~= nil then
+    if item.name == "Holster" and savedState.holsteredItem ~= nil then
         -- Holstered items aren't actually in the inventory, they're stored on the item.
         -- Swap in and out so we use the game's storage systems.
         Inventory.swapWithHolster(player, granted)
@@ -215,6 +218,9 @@ function saveState()
     end
     if item.weaponReloadable ~= nil then
       itemData.ammo = item.weaponReloadable.ammo
+    end
+    if item.itemToggleable ~= nil then
+      itemData.active = item.itemToggleable.active
     end
 
     if item.itemHolster ~= nil then -- Checks both 'is Holster' and 'item is holstered'

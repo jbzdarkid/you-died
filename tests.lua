@@ -123,7 +123,7 @@ end
   -- Low% death
   -- Mary's lamb dying
 
-local testSpeedMult = 10
+local testSpeedMult = 2
 
 local tests = {{
   name = "Leaping",
@@ -135,7 +135,6 @@ local tests = {{
 
     "UUURRRRRRRR", -- Enter boss room
     "RRRRRR@RG.", -- Kill miniboss, take stairs, blood toggle
-    -- "RRRRRRR.", -- TEMP
 
     function() return assertEqual(CurrentLevel.getNumber(), 2) end,
     function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 6) end,
@@ -145,7 +144,7 @@ local tests = {{
     function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 6) end,
 
     "GDDRRR", -- Walk back on trap (only works if boots stay off on respawn)
-    function() return assertWorldItemAt(0, 0, "TrapdoorOpen") end,
+    function() return assertWorldItemAt(0, 0, "SpikeTrap") end,
     function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 2) end,
   },
 }, {
@@ -297,7 +296,7 @@ local tests = {{
     "LLDDDLL", -- Enter shriner
     function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
     function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
-    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfRhythm") end,
     
     function() return giveMoney(50) end,
     "LUULDRR",
@@ -687,14 +686,14 @@ local tests = {{
     function() return assertWorldItemAt( 2,  2, "Ghost") end,
     function() return assertWorldItemAt(-2,  2, "Minotaur2") end,
   },
-},{
+}, {
   name = "ShrineOfRisk",
   seed = 1556268121,
   steps = {
     "LLDDDLL", -- Enter shriner
     function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
     function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
-    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfRhythm") end,
     
     "LLUUUURQDRLD", -- Blow up shriner, tap shrine of risk
     "R..........", -- Die to dragons
