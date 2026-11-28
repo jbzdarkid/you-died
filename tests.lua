@@ -108,14 +108,11 @@ function jumpToLevel(levelNo)
   return true
 end
 
--- Floaties
-  -- 525429861 (floor 1 into trapdoor)
-  -- 1910340514 (ditto)
 -- Leaping
   -- 1684131372 (but didn't have an easy way to get to floor 3?)
   -- 1765388717 (floor 2 locked shop with a reasonable floor 3 trapdoor)
   -- 328144401 (inside a crate in zone 1?!)
--- Blast helm
+-- Blast helm (needs to be floor 2, so I can re-grab)
   -- 1306782817 (floor 1 shop near the exit)
 -- Enemy trap into telemonkey (I did get one to spawn in zone 1.)
   -- 545148064 (trap room east) -> spawns on dice = 3
@@ -126,13 +123,54 @@ end
   -- Low% death
   -- Mary's lamb dying
 
-local testSpeedMult = 6
+local testSpeedMult = 10
 
 local tests = {{
-  name = "Floaties",
+  name = "Leaping",
   seed = 328144401,
   steps = {
-  
+    "LLDDDDDDDUDDDQ", -- Bomb box
+    "RDRLL", -- Grab boots
+    function() return assertInventoryItem("FeetBootsLeaping") end,
+
+    "UUURRRRRRRR", -- Enter boss room
+    "RRRRRR@RG.", -- Kill miniboss, take stairs, blood toggle
+    -- "RRRRRRR.", -- TEMP
+
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 6) end,
+
+    "GDDRRR......", -- Die to trap + pixie
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 6) end,
+
+    "GDDRRR", -- Walk back on trap (only works if boots stay off on respawn)
+    function() return assertWorldItemAt(0, 0, "TrapdoorOpen") end,
+    function() return assertEqual(Health.getCurrentHealth(Player.getPlayerEntity(1)), 2) end,
+  },
+}, {
+  name = "Floaties",
+  seed = 1910340514,
+  steps = {
+    "RRDDDDDDDD", -- Enter bomb room
+    "LDDDDLLLLLQU..L", -- Grab boots
+    function() return assertInventoryItem("FeetBootsWinged") end,
+    "DDGG...", -- Toggle boots, drop down, toggle boots back on
+
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertWorldItemAt(-2, -2, "Skeleton") end,
+    function() return assertWorldItemAt( 2, -2, "Ghost") end,
+    function() return assertWorldItemAt( 2,  2, "Minotaur") end,
+    function() return assertWorldItemAt(-2,  2, "Bat") end,
+
+    "DLLLQDRRLLLLLD", -- Exit arena, step over spikes
+    "G....", -- Stop floating, Die to spikes
+
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertWorldItemAt(-2, -2, "Skeleton") end,
+    function() return assertWorldItemAt( 2, -2, "Ghost") end,
+    function() return assertWorldItemAt( 2,  2, "Minotaur") end,
+    function() return assertWorldItemAt(-2,  2, "Bat") end,
   },
 }, {
   name = "NecrodancerDeath",
