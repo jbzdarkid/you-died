@@ -108,16 +108,10 @@ function jumpToLevel(levelNo)
   return true
 end
 
--- Leaping
-  -- 1684131372 (but didn't have an easy way to get to floor 3?)
-  -- 1765388717 (floor 2 locked shop with a reasonable floor 3 trapdoor)
-  -- 328144401 (inside a crate in zone 1?!)
 -- Blast helm (needs to be floor 2, so I can re-grab)
   -- 1306782817 (floor 1 shop near the exit)
 -- Enemy trap into telemonkey (I did get one to spawn in zone 1.)
   -- 545148064 (trap room east) -> spawns on dice = 3
-
--- 1491127113 (legit urn with a trapdoor)
 
 -- Needs testing still
   -- Low% death
@@ -296,7 +290,7 @@ local tests = {{
     "LLDDDLL", -- Enter shriner
     function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
     function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
-    function() return assertWorldItemAt( 1, -2, "ShrineOfRhythm") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
     
     function() return giveMoney(50) end,
     "LUULDRR",
@@ -405,26 +399,25 @@ local tests = {{
     function() return assertWorldItemAt(-1, 0, "BombGrenade3") end,
   },
 }, {
-  name = "Crate3Trapdoor",
-  seed = 1020236453,
+  name = "TehUrn",
+  seed = 1491127113,
   steps = {
-    "DDDDDDDQUURR", -- Kill minotaur, grab bomb
-    "RDR", -- Open some walls
-    -- These spawn incredibly rarely so I'm just cheating one in.
-    function() return spawnItemAt(1, 0, "Crate3") end,
-    "RRRRR", -- Damage the urn twice
-    "URD", -- Push urn through trapdoor
-    function() return assertWorldItemAt(-1, 2, "TrapdoorOpen") end,
-    "DD....", -- Drop down yourself
-    function() return assertWorldItemAt(-2, 0, "SpellHeal") end,
-    function() return assertWorldItemAt(-1, 0, "WeaponTitaniumCutlass") end,
-    function() return assertWorldItemAt(-1, 1, "Food1") end,
+    "DDDDDDDRRRRRRRL", -- Open urn room
+    "RRRRRRRLDLUUR", -- Begin pushing urn
+    "DDDDLR.RDRURRDDQ", -- First heart (Bomb)
+    "RDDLLLURDRR", -- Second heart (Trap)
+    "UUUUUUU....", -- Push down trapdoor and follow
 
-    "QLLRWWWW", -- Die to bomb + blood magic
+    function() return assertEqual(CurrentLevel.getNumber(), 2) end,
+    function() return assertWorldItemAt(-2, 0, "SpellBomb") end,
+    function() return assertWorldItemAt(-1, 0, "WeaponObsidianBow") end,
+    function() return assertWorldItemAt(-1, 1, "Food3") end,
 
-    function() return assertWorldItemAt(-2, 0, "SpellHeal") end,
-    function() return assertWorldItemAt(-1, 0, "WeaponTitaniumCutlass") end,
-    function() return assertWorldItemAt(-1, 1, "Food1") end,
+    "LLWWW....", -- Die to blood magic
+
+    function() return assertWorldItemAt(-2, 0, "SpellBomb") end,
+    function() return assertWorldItemAt(-1, 0, "WeaponObsidianBow") end,
+    function() return assertWorldItemAt(-1, 1, "Food3") end,
   },
 }, {
   name = "CursedPotion",
@@ -693,7 +686,7 @@ local tests = {{
     "LLDDDLL", -- Enter shriner
     function() return assertWorldItemAt(-1, -2, "ShrineOfRisk") end,
     function() return assertWorldItemAt( 0, -2, "ShrineOfPeace") end,
-    function() return assertWorldItemAt( 1, -2, "ShrineOfRhythm") end,
+    function() return assertWorldItemAt( 1, -2, "ShrineOfUncertainty") end,
     
     "LLUUUURQDRLD", -- Blow up shriner, tap shrine of risk
     "R..........", -- Die to dragons
