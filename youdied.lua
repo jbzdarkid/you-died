@@ -47,9 +47,7 @@ Event.levelLoad.add("preLevelLoad", {order="runState", sequence=-1}, function(ev
 end)
 
 Event.getIntroText.add("replaceCustomModeIntro", {order="modsEnabled", sequence=1}, function(evt)
-  if youDied then
-    evt.text = "You died!\nDeath count: " .. tostring(deathCount)
-  elseif evt.text == TextPool.get("gameMode.allZones.intro.modded") then
+  if evt.text == TextPool.get("gameMode.allZones.intro.modded") then
     evt.text = TextPool.get("gameMode.allZones.intro")
     -- TESTING HACKS
     -- Inventory.grant("MiscMap", Player.getPlayerEntity(1))
