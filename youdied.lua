@@ -102,7 +102,7 @@ Event.gameStateLevel.add("postLevelLoad", {order="snapshots", sequence=-1}, func
 end)
 
 Event.objectTakeDamage.add("checkDeath", {order="death", sequence=-1, filter="health"}, function(evt)
-  local player = Player.getPlayerEntity(1)
+  local player = Player.getPlayerEntities()[1]
   if evt.survived then
     return
   end
@@ -154,13 +154,13 @@ Event.levelComplete.add("replayLevel", {order="cutscene", sequence=-1}, function
     evt.targetLevel = savedState.targetLevel
 
     -- We need to restore the runState here, before the level loads. Otherwise things like Shrine of Space have already been applied.
-    RunState.reset({Player.getPlayerEntity(1)})
+    RunState.reset({Player.getPlayerEntities()[1]})
     for key, value in pairs(savedState.runState) do
       RunState.set(key, Utilities.deepCopy(value))
     end
 
     -- Equipped items can also effect level generation (e.g. war)
-    local player = Player.getPlayerEntity(1)
+    local player = Player.getPlayerEntities()[1]
     Inventory.clear(player)
     for i, item in ipairs(savedState.items) do
       local granted = Inventory.grant(item.name, player)
@@ -196,7 +196,7 @@ end)
 
 function saveState()
   local state = {}
-  local player = Player.getPlayerEntity(1)
+  local player = Player.getPlayerEntities()[1]
   
   state.items = {}
   state.followers = {}
@@ -283,7 +283,7 @@ function saveState()
 end
 
 function loadState()
-  local player = Player.getPlayerEntity(1)
+  local player = Player.getPlayerEntities()[1]
 
   player.health.health = savedState.health
   player.health.maxHealth = savedState.maxHealth
